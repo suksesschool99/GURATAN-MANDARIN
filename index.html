@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🐾 PAW PATROL: Misi Menulis Guratan Hanzi (32 Goresan)</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Favicon Emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+</head>
+<body>
+
+  <!-- Kanvas Partikel Kembang Api / Confetti -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-container">
+    
+    <!-- ==================== HEADER LOOKOUT PUP PAD ==================== -->
+    <header class="pup-pad-header">
+      <div class="brand-badge">
+        <div class="shield-logo">
+          <span>🐾</span>
+        </div>
+        <div class="brand-text">
+          <h1>PAW PATROL: MISI GURATAN</h1>
+          <p>
+            <span>🛡️ Belajar Menulis 32 Goresan Hanzi Bersama Para Pups!</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="star-counter-badge" title="Total Bintang yang Kamu Kumpulkan">
+          <span>⭐</span>
+          <span id="userStarCount">0</span>
+          <span style="font-size: 13px; color:#92400E; margin-left: 2px;">Bintang</span>
+        </div>
+        
+        <div class="audio-controls">
+          <button id="btnToggleSound" class="btn-icon" title="Nyalakan/Matikan Efek Suara">🔊</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB NAVIGATION ==================== -->
+    <nav class="nav-tab-bar">
+      <button class="tab-btn active" data-tab="practice">
+        <span>✍️</span> Kanvas Latihan
+      </button>
+      <button class="tab-btn" data-tab="table32">
+        <span>📋</span> Tabel 32 Guratan (PDF)
+      </button>
+      <button class="tab-btn" data-tab="characters">
+        <span>🔤</span> Latihan Karakter
+      </button>
+      <button class="tab-btn" data-tab="studio">
+        <span>🎨</span> Studio Gambar Bebas
+      </button>
+      <button class="tab-btn" data-tab="badges">
+        <span>🏆</span> Ruang Trofi Lencana
+      </button>
+      <button class="tab-btn" data-tab="worksheet">
+        <span>🖨️</span> Cetak Lembar Kerja
+      </button>
+    </nav>
+
+    <!-- ==================== SECTION 1: KANVAS LATIHAN ==================== -->
+    <main id="section-practice" class="tab-section active">
+      <div class="practice-layout">
+        
+        <!-- Sidebar Daftar Guratan & Panduan Pup -->
+        <aside class="stroke-sidebar">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size: 15px; font-weight: 800; color: #1E3A8A;">Pilih Guratan:</h3>
+            <span style="font-size: 11px; font-weight: 700; color:#64748B;">Total: 32 Guratan</span>
+          </div>
+
+          <!-- Kategori Filter -->
+          <div class="category-filter">
+            <button class="cat-pill active" data-cat="all">Semua (32)</button>
+            <button class="cat-pill" data-cat="basic">Dasar (6)</button>
+            <button class="cat-pill" data-cat="hook">Berkait 钩 (12)</button>
+            <button class="cat-pill" data-cat="turning">Bertekuk 折 (9)</button>
+            <button class="cat-pill" data-cat="complex">Majemuk (5)</button>
+          </div>
+
+          <!-- Grid Tombol Guratan -->
+          <div id="sidebarStrokesGrid" class="strokes-grid">
+            <!-- Diisi secara dinamis oleh JS -->
+          </div>
+
+          <!-- Pup Guide Box (Mascot Tips) -->
+          <div class="pup-guide-box">
+            <div id="pupGuideAvatar" class="pup-avatar-circle">🚓</div>
+            <div class="pup-speech">
+              <h4 id="pupGuideName">Chase (Kapten Polisi)</h4>
+              <p id="pupGuideTips">Tarik garis lurus dari kiri ke kanan dengan tegas dan sedikit naik di ujung kanan!</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Interactive Practice Pad -->
+        <div class="practice-main">
+          
+          <!-- Header Informasi Guratan Aktif -->
+          <div class="stroke-header-info">
+            <div class="info-primary">
+              <div id="currentHanzi" class="hanzi-giant">横</div>
+              <div class="info-text-group">
+                <h2 id="currentIndoName">Garis Mendatar</h2>
+                <div>
+                  <span id="currentPinyin" class="pinyin-tag">Héng (Goresan #1)</span>
+                </div>
+                <p id="currentStrokeDesc" class="indo-sub">Tarik garis lurus dari kiri ke kanan dengan tegas.</p>
+              </div>
+            </div>
+
+            <button id="btnSpeakCurrent" class="btn-speak-audio">
+              <span>🔊</span> Pelafalan Suara
+            </button>
+          </div>
+
+          <!-- Kanvas Interaktif -->
+          <div class="canvas-interactive-wrapper">
+            <div class="canvas-box-outer">
+              <canvas id="strokeCanvas"></canvas>
+            </div>
+
+            <!-- Toolbar Aksi Kanvas -->
+            <div class="canvas-toolbar">
+              <button id="btnPlayDemo" class="action-btn-3d btn-demo" title="Lihat cara menarik garis">
+                <span>🎬</span> Tonton Contoh
+              </button>
+
+              <button id="btnClearCanvas" class="action-btn-3d btn-clear" title="Hapus goresan pada kanvas">
+                <span>🧹</span> Hapus
+              </button>
+
+              <button id="btnToggleGuide" class="action-btn-3d btn-guide-toggle" title="Sembunyikan/Tampilkan Garis Bantu">
+                <span>👁️</span> Panduan: On
+              </button>
+
+              <button id="btnToggleGrid" class="action-btn-3d btn-grid-toggle" title="Ganti Format Kotak (Mi Zi Ge / Tian Zi Ge)">
+                <span>📐</span> Kotak: 米
+              </button>
+
+              <!-- Color Palette -->
+              <div class="color-picker-group" title="Pilih Warna Tinta Pup">
+                <div class="color-dot active" style="background: #1E5AA8;" data-color="#1E5AA8" title="Biru Chase"></div>
+                <div class="color-dot" style="background: #E53935;" data-color="#E53935" title="Merah Marshall"></div>
+                <div class="color-dot" style="background: #F59E0B;" data-color="#F59E0B" title="Kuning Rubble"></div>
+                <div class="color-dot" style="background: #EC4899;" data-color="#EC4899" title="Pink Skye"></div>
+                <div class="color-dot" style="background: #10B981;" data-color="#10B981" title="Hijau Rocky"></div>
+                <div class="color-dot" style="background: #F97316;" data-color="#F97316" title="Oranye Zuma"></div>
+                <div class="color-dot" style="background: #0F172A;" data-color="#0F172A" title="Hitam Kaligrafi"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak Contoh Karakter (例字) -->
+          <div class="stroke-examples-box">
+            <h3><span>📖</span> Contoh Karakter yang Memakai Guratan Ini (Klik untuk Dengar):</h3>
+            <div id="strokeExamplesChips" class="examples-chips">
+              <!-- Diisi secara dinamis oleh JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SECTION 2: TABEL 32 GURATAN (PDF) ==================== -->
+    <section id="section-table32" class="tab-section">
+      <div class="table-section-container">
+        <div class="table-header-hero">
+          <h2>🐾 ENSIKLOPEDIA 32 GURATAN LENGKAP (汉字笔画名称表)</h2>
+          <p>Daftar resmi 32 jenis goresan Mandarin berdasarkan dokumen referensi kurikulum. Klik tombol "Latihan" untuk mulai belajar menulisnya!</p>
+        </div>
+
+        <div id="table32Grid" class="strokes-table-grid">
+          <!-- Diisi secara dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: LATIHAN KARAKTER LENGKAP ==================== -->
+    <section id="section-characters" class="tab-section">
+      <div class="table-section-container">
+        <div class="table-header-hero">
+          <h2>🔤 LATIHAN MENULIS KARAKTER HANZI CONTOH</h2>
+          <p>Karakter-karakter dasar yang dibentuk dari gabungan guratan yang sudah kamu pelajari!</p>
+        </div>
+
+        <div id="charactersGrid" class="char-practice-layout">
+          <!-- Diisi secara dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: STUDIO GAMBAR BEBAS ==================== -->
+    <section id="section-studio" class="tab-section">
+      <div class="studio-layout">
+        <div style="text-align:center;">
+          <h2 style="font-family:'Fredoka', sans-serif; font-size:24px; color:#1E5AA8;">🎨 STUDIO KREATIF BERGAMBAR PAW PATROL</h2>
+          <p style="color:#64748B; font-size:13px;">Gunakan kuas jejak paw, kuas pelangi, dan stempel stiker karakter untuk membuat karya gambarmu sendiri!</p>
+        </div>
+
+        <!-- Studio Toolbar -->
+        <div class="studio-toolbar">
+          <button class="tool-btn studio-tool-btn active" data-mode="paw">🐾 Kuas Jejak Paw</button>
+          <button class="tool-btn studio-tool-btn" data-mode="bone">🦴 Kuas Tulang</button>
+          <button class="tool-btn studio-tool-btn" data-mode="rainbow">🌈 Kuas Pelangi</button>
+          <button class="tool-btn studio-tool-btn" data-mode="neon">✨ Kuas Neon</button>
+          <button class="tool-btn studio-tool-btn" data-mode="calligraphy">🖋️ Kuas Tinta</button>
+
+          <span style="border-left: 2px solid #CBD5E1; margin: 0 4px;"></span>
+
+          <!-- Stamps -->
+          <button class="tool-btn stamp-btn" data-stamp="🐾">Stempel 🐾</button>
+          <button class="tool-btn stamp-btn" data-stamp="🦴">Stempel 🦴</button>
+          <button class="tool-btn stamp-btn" data-stamp="🚓">Chase 🚓</button>
+          <button class="tool-btn stamp-btn" data-stamp="🚒">Marshall 🚒</button>
+          <button class="tool-btn stamp-btn" data-stamp="🚁">Skye 🚁</button>
+          <button class="tool-btn stamp-btn" data-stamp="🚜">Rubble 🚜</button>
+          <button class="tool-btn stamp-btn" data-stamp="⭐">Bintang ⭐</button>
+          <button class="tool-btn stamp-btn" data-stamp="❤️">Hati ❤️</button>
+
+          <span style="border-left: 2px solid #CBD5E1; margin: 0 4px;"></span>
+
+          <button id="btnClearStudio" class="tool-btn" style="background:#FEE2E2; color:#DC2626; border-color:#FCA5A5;">🧹 Hapus</button>
+          <button id="btnSaveDrawing" class="tool-btn" style="background:#DCFCE7; color:#15803D; border-color:#86EFAC; font-weight:800;">💾 Simpan Gambar</button>
+        </div>
+
+        <!-- Studio Canvas -->
+        <div class="studio-canvas-container">
+          <canvas id="creativeCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: RUANG TROFI LENCANA ==================== -->
+    <section id="section-badges" class="tab-section">
+      <div class="table-section-container">
+        <div class="table-header-hero">
+          <h2>🏆 RUANG TROFI & LENCANA PETUALANG PAW PATROL</h2>
+          <p>Kumpulkan bintang dari setiap guratan yang berhasil kamu tulis dengan baik untuk membuka lencana kehormatan!</p>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid">
+          <!-- Diisi secara dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: CETAK LEMBAR KERJA ==================== -->
+    <section id="section-worksheet" class="tab-section">
+      <div class="table-section-container" style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <div class="table-header-hero">
+          <h2>🖨️ CETAK LEMBAR KERJA LATIHAN (A4 / PDF)</h2>
+          <p>Buat lembar kerja kotak Tian Zi Ge bertema PAW Patrol siap cetak untuk latihan menulis pensil di rumah atau sekolah!</p>
+        </div>
+
+        <div style="background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 20px; padding: 24px; margin-bottom: 20px; display:flex; flex-direction:column; gap:16px; align-items:center;">
+          <div style="font-size: 52px;">📑</div>
+          <div style="font-size: 16px; font-weight: 700; color: #1E3A8A;">Pilih Kategori Lembar Kerja yang Ingin Dicetak:</div>
+          
+          <select id="worksheetCatSelect" style="padding: 10px 20px; font-size: 15px; font-weight: 700; border-radius: 12px; border: 2px solid #1E5AA8; color: #1E3A8A; background: #FFF; cursor: pointer; max-width: 320px; width: 100%;">
+            <option value="all">🐾 Semua 32 Guratan (Lengkap)</option>
+            <option value="basic">⭐ Guratan Dasar Tunggal (6 Jenis)</option>
+            <option value="hook">🛡️ Guratan Berkait 钩 (12 Jenis)</option>
+            <option value="turning">🔧 Guratan Bertekuk 折 (9 Jenis)</option>
+            <option value="complex">👑 Guratan Majemuk Khusus (5 Jenis)</option>
+          </select>
+
+          <button id="btnPrintWorksheet" class="action-btn-3d btn-demo" style="font-size: 16px; padding: 14px 32px; border-radius: 20px;">
+            <span>🖨️</span> Buka & Cetak Lembar Kerja A4
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODAL FEEDBACK CELEBRATION ==================== -->
+  <div id="rewardModal" class="modal-overlay">
+    <div class="modal-content-card">
+      <div style="font-size: 50px; margin-bottom: 4px;">🐾</div>
+      <h2 id="modalTitle" style="font-family:'Fredoka', sans-serif; font-size: 26px; color: #1E5AA8;">Pawsome! Sempurna!</h2>
+      
+      <div id="modalStars" class="modal-stars-container">
+        <span class="modal-star active">★</span>
+        <span class="modal-star active">★</span>
+        <span class="modal-star active">★</span>
+      </div>
+
+      <p id="modalFeedback" style="color: #475569; font-size: 15px; font-weight: 600; line-height: 1.4;">
+        Luar biasa! Goresanmu sangat tepat dan rapi! Ryder dan para Pups sangat bangga padamu!
+      </p>
+
+      <div class="modal-actions">
+        <button id="btnModalRetry" class="action-btn-3d btn-clear" style="padding: 10px 20px;">
+          <span>🔄</span> Coba Lagi
+        </button>
+        <button id="btnModalNext" class="action-btn-3d btn-demo" style="background:#10B981; box-shadow: 0 4px 0 #047857; padding: 10px 24px;">
+          <span>🐾</span> Guratan Berikutnya →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="js/strokes-data.js"></script>
+  <script src="js/characters-data.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/canvas-engine.js"></script>
+  <script src="js/creative-studio.js"></script>
+  <script src="js/worksheet-generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
