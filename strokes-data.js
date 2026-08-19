@@ -3,7 +3,7 @@
  * Sumber: GURATAN GORESAN.pdf
  */
 
-const PUP_PROFILES = {
+var PUP_PROFILES = {
   chase: {
     name: "Chase",
     title: "Kapten Polisi",
@@ -60,7 +60,7 @@ const PUP_PROFILES = {
   }
 };
 
-const STROKES_DATA = [
+var STROKES_DATA = [
   // --- KOLOM 1 ---
   {
     id: "heng",
@@ -699,7 +699,7 @@ const STROKES_DATA = [
 ];
 
 // Badge Achievement levels
-const BADGES = [
+var BADGES = [
   { id: "cadet", title: "Kadet Menulis Paw", icon: "⭐", minStars: 5, desc: "Kumpulkan 5 bintang latihan!" },
   { id: "chase_police", title: "Lencana Detektif Chase", icon: "🛡️", minStars: 15, desc: "Kuasai guratan kait yang tajam!" },
   { id: "skye_wings", title: "Sayap Emas Skye", icon: "🦅", minStars: 30, desc: "Kuasai guratan melengkung yang halus!" },

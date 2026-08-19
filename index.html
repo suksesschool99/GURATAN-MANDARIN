@@ -238,6 +238,12 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .category-filter::-webkit-scrollbar {
+      display: none;
     }
 
     .cat-pill {
@@ -1092,7 +1098,7 @@
           <!-- Kanvas Interaktif -->
           <div class="canvas-interactive-wrapper">
             <div class="canvas-box-outer">
-              <canvas id="strokeCanvas"></canvas>
+              <canvas id="strokeCanvas" width="360" height="360"></canvas>
             </div>
 
             <!-- Toolbar Aksi Kanvas -->
@@ -1193,7 +1199,7 @@
         </div>
 
         <div class="studio-canvas-container">
-          <canvas id="creativeCanvas"></canvas>
+          <canvas id="creativeCanvas" width="760" height="420"></canvas>
         </div>
       </div>
     </section>

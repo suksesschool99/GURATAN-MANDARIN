@@ -3,7 +3,7 @@
  * Karakter pilihan yang mudah dipelajari anak dari daftar contoh di PDF
  */
 
-const CHARACTERS_DATA = [
+var CHARACTERS_DATA = [
   {
     char: "一",
     pinyin: "yī",

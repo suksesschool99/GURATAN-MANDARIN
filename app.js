@@ -17,63 +17,96 @@ class PawPatrolApp {
     this.init();
   }
 
+  // --- SAFE DATA GETTERS ---
+  getStrokes() {
+    return window.STROKES_DATA || (typeof STROKES_DATA !== 'undefined' ? STROKES_DATA : []);
+  }
+
+  getPups() {
+    return window.PUP_PROFILES || (typeof PUP_PROFILES !== 'undefined' ? PUP_PROFILES : {});
+  }
+
+  getCharacters() {
+    return window.CHARACTERS_DATA || (typeof CHARACTERS_DATA !== 'undefined' ? CHARACTERS_DATA : []);
+  }
+
+  getBadges() {
+    return window.BADGES || (typeof BADGES !== 'undefined' ? BADGES : []);
+  }
+
   init() {
     // 1. Inisialisasi Kanvas Utama
     const mainCanvas = document.getElementById('strokeCanvas');
-    if (mainCanvas) {
-      this.canvasEngine = new StrokeCanvasEngine(mainCanvas);
-      this.canvasEngine.onEvaluationComplete = (res) => this.handleEvaluationResult(res);
+    if (mainCanvas && typeof StrokeCanvasEngine !== 'undefined') {
+      try {
+        this.canvasEngine = new StrokeCanvasEngine(mainCanvas);
+        this.canvasEngine.onEvaluationComplete = (res) => this.handleEvaluationResult(res);
+      } catch (e) {
+        console.warn("StrokeCanvasEngine init warning:", e);
+      }
     }
 
     // 2. Inisialisasi Studio Kreatif
     const creativeCanvas = document.getElementById('creativeCanvas');
-    if (creativeCanvas) {
-      this.creativeEngine = new CreativeStudioEngine(creativeCanvas);
+    if (creativeCanvas && typeof CreativeStudioEngine !== 'undefined') {
+      try {
+        this.creativeEngine = new CreativeStudioEngine(creativeCanvas);
+      } catch (e) {
+        console.warn("CreativeStudioEngine init warning:", e);
+      }
     }
 
-    // 3. Render UI Awal
-    this.renderStrokeGrid();
-    this.renderTable32();
-    this.renderCharacters();
-    this.renderBadges();
-    this.updateStarCounterUI();
+    // 3. Render UI Awal dengan isolasi error
+    try { this.renderStrokeGrid(); } catch (e) { console.error("renderStrokeGrid error:", e); }
+    try { this.renderTable32(); } catch (e) { console.error("renderTable32 error:", e); }
+    try { this.renderCharacters(); } catch (e) { console.error("renderCharacters error:", e); }
+    try { this.renderBadges(); } catch (e) { console.error("renderBadges error:", e); }
+    try { this.updateStarCounterUI(); } catch (e) { console.error("updateStarCounterUI error:", e); }
 
     // 4. Muat Guratan Pertama (横 Héng)
-    this.selectStroke(0);
+    try { this.selectStroke(0); } catch (e) { console.error("selectStroke error:", e); }
 
     // 5. Bind Event Listener
-    this.bindEvents();
+    try { this.bindEvents(); } catch (e) { console.error("bindEvents error:", e); }
   }
 
   // --- STATE STORAGE ---
   loadStars() {
-    return parseInt(localStorage.getItem('paw_guratan_stars') || '0', 10);
+    try {
+      return parseInt(localStorage.getItem('paw_guratan_stars') || '0', 10) || 0;
+    } catch (e) {
+      return 0;
+    }
   }
 
   saveStars(val) {
-    this.userStars = val;
-    localStorage.setItem('paw_guratan_stars', val.toString());
+    try {
+      this.userStars = val;
+      localStorage.setItem('paw_guratan_stars', val.toString());
+    } catch (e) {}
     this.updateStarCounterUI();
     this.checkBadgesUnlock();
   }
 
   loadProgress() {
     try {
-      return JSON.parse(localStorage.getItem('paw_guratan_progress') || '{}');
-    } catch {
+      return JSON.parse(localStorage.getItem('paw_guratan_progress') || '{}') || {};
+    } catch (e) {
       return {};
     }
   }
 
   saveProgress(strokeId, stars) {
-    const oldStars = this.strokeProgress[strokeId] || 0;
-    if (stars > oldStars) {
-      const diff = stars - oldStars;
-      this.strokeProgress[strokeId] = stars;
-      localStorage.setItem('paw_guratan_progress', JSON.stringify(this.strokeProgress));
-      this.saveStars(this.userStars + diff);
-      this.renderStrokeGrid(); // refresh badge bintang pada kartu
-    }
+    try {
+      const oldStars = this.strokeProgress[strokeId] || 0;
+      if (stars > oldStars) {
+        const diff = stars - oldStars;
+        this.strokeProgress[strokeId] = stars;
+        localStorage.setItem('paw_guratan_progress', JSON.stringify(this.strokeProgress));
+        this.saveStars(this.userStars + diff);
+        this.renderStrokeGrid(); // refresh badge bintang pada kartu
+      }
+    } catch (e) {}
   }
 
   updateStarCounterUI() {
@@ -91,13 +124,19 @@ class PawPatrolApp {
       sec.classList.toggle('active', sec.id === `section-${tabId}`);
     });
 
-    if (window.audioEngine) window.audioEngine.playClick();
+    if (window.audioEngine) {
+      try { window.audioEngine.playClick(); } catch (e) {}
+    }
 
     // Trigger canvas resize
     if (tabId === 'practice' && this.canvasEngine) {
-      setTimeout(() => this.canvasEngine.setupCanvasResolution(), 50);
+      setTimeout(() => {
+        try { this.canvasEngine.setupCanvasResolution(); this.canvasEngine.render(); } catch (e) {}
+      }, 50);
     } else if (tabId === 'studio' && this.creativeEngine) {
-      setTimeout(() => this.creativeEngine.setupCanvas(), 50);
+      setTimeout(() => {
+        try { this.creativeEngine.setupCanvas(); } catch (e) {}
+      }, 50);
     }
   }
 
@@ -106,13 +145,18 @@ class PawPatrolApp {
     const container = document.getElementById('sidebarStrokesGrid');
     if (!container) return;
 
-    const filtered = window.STROKES_DATA.filter(s => {
+    const allStrokes = this.getStrokes();
+    if (!allStrokes || allStrokes.length === 0) return;
+
+    const filtered = allStrokes.filter(s => {
       if (this.currentCategory === 'all') return true;
       return s.category === this.currentCategory;
     });
 
+    const activeStroke = allStrokes[this.currentStrokeIndex];
+
     container.innerHTML = filtered.map(s => {
-      const isActive = window.STROKES_DATA[this.currentStrokeIndex]?.id === s.id;
+      const isActive = activeStroke && activeStroke.id === s.id;
       const starsEarned = this.strokeProgress[s.id] || 0;
       const starStr = starsEarned > 0 ? '⭐'.repeat(starsEarned) : '';
 
@@ -129,7 +173,7 @@ class PawPatrolApp {
     container.querySelectorAll('.stroke-card-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.id;
-        const idx = window.STROKES_DATA.findIndex(s => s.id === id);
+        const idx = allStrokes.findIndex(s => s.id === id);
         if (idx !== -1) this.selectStroke(idx);
       });
     });
@@ -137,11 +181,15 @@ class PawPatrolApp {
 
   // --- PILIH GURATAN AKTIF ---
   selectStroke(index) {
-    this.currentStrokeIndex = index;
-    const stroke = window.STROKES_DATA[index];
+    const allStrokes = this.getStrokes();
+    const pups = this.getPups();
+    if (!allStrokes || allStrokes.length === 0) return;
+
+    this.currentStrokeIndex = Math.max(0, Math.min(index, allStrokes.length - 1));
+    const stroke = allStrokes[this.currentStrokeIndex];
     if (!stroke) return;
 
-    const pup = window.PUP_PROFILES[stroke.pup] || window.PUP_PROFILES.chase;
+    const pup = pups[stroke.pup] || pups.chase || { name: 'Chase', title: 'Kapten Polisi', color: '#1E5AA8' };
 
     // 1. Update Info Header Kanvas
     const hanziEl = document.getElementById('currentHanzi');
@@ -166,7 +214,7 @@ class PawPatrolApp {
 
     // 2. Update Contoh Karakter (Examples)
     const examplesContainer = document.getElementById('strokeExamplesChips');
-    if (examplesContainer) {
+    if (examplesContainer && stroke.examples) {
       examplesContainer.innerHTML = stroke.examples.map(ex => `
         <div class="char-chip" data-char="${ex.char}">
           <span class="chip-char">${ex.char}</span>
@@ -180,14 +228,20 @@ class PawPatrolApp {
       examplesContainer.querySelectorAll('.char-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           const char = chip.dataset.char;
-          if (window.audioEngine) window.audioEngine.speakChinese(char);
+          if (window.audioEngine) {
+            try { window.audioEngine.speakChinese(char); } catch (e) {}
+          }
         });
       });
     }
 
     // 3. Load ke Kanvas Engine
     if (this.canvasEngine) {
-      this.canvasEngine.loadStroke(stroke);
+      try {
+        this.canvasEngine.loadStroke(stroke);
+      } catch (e) {
+        console.warn("loadStroke error:", e);
+      }
     }
 
     // 4. Update status active di sidebar
@@ -195,7 +249,9 @@ class PawPatrolApp {
       btn.classList.toggle('active', btn.dataset.id === stroke.id);
     });
 
-    if (window.audioEngine) window.audioEngine.playClick();
+    if (window.audioEngine) {
+      try { window.audioEngine.playClick(); } catch (e) {}
+    }
   }
 
   // --- RENDER TABEL 32 GURATAN (PDF REFERENCE) ---
@@ -203,8 +259,12 @@ class PawPatrolApp {
     const container = document.getElementById('table32Grid');
     if (!container) return;
 
-    container.innerHTML = window.STROKES_DATA.map(s => {
-      const pup = window.PUP_PROFILES[s.pup] || window.PUP_PROFILES.chase;
+    const allStrokes = this.getStrokes();
+    const pups = this.getPups();
+    if (!allStrokes || allStrokes.length === 0) return;
+
+    container.innerHTML = allStrokes.map(s => {
+      const pup = pups[s.pup] || pups.chase || { color: '#1E5AA8' };
       const starsEarned = this.strokeProgress[s.id] || 0;
       const starStr = starsEarned > 0 ? '⭐'.repeat(starsEarned) : 'Belum selesai';
 
@@ -212,14 +272,14 @@ class PawPatrolApp {
         <div class="table-stroke-card card-${s.pup}">
           <div class="card-svg-preview">
             <svg viewBox="0 0 300 300">
-              <path d="${s.path}" stroke="${pup.color}" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="${s.path}" stroke="${pup.color || '#1E5AA8'}" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <div class="card-details">
             <span class="card-num">#${s.index} • ${s.category.toUpperCase()}</span>
             <h4>${s.name} <span class="card-pinyin">${s.pinyin}</span></h4>
             <div class="card-indo">${s.indoName}</div>
-            <div class="card-ex-list">例: ${s.examples.map(e => e.char).join(', ')}</div>
+            <div class="card-ex-list">例: ${(s.examples || []).map(e => e.char).join(', ')}</div>
             <div style="font-size: 11px; margin-top: 4px; color:#F59E0B; font-weight:700;">${starStr}</div>
           </div>
           <button class="btn-card-practice" data-id="${s.id}">Latihan</button>
@@ -230,7 +290,7 @@ class PawPatrolApp {
     container.querySelectorAll('.btn-card-practice').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.id;
-        const idx = window.STROKES_DATA.findIndex(s => s.id === id);
+        const idx = allStrokes.findIndex(s => s.id === id);
         if (idx !== -1) {
           this.switchTab('practice');
           this.selectStroke(idx);
@@ -244,13 +304,16 @@ class PawPatrolApp {
     const container = document.getElementById('charactersGrid');
     if (!container) return;
 
-    container.innerHTML = window.CHARACTERS_DATA.map(c => `
+    const chars = this.getCharacters();
+    if (!chars || chars.length === 0) return;
+
+    container.innerHTML = chars.map(c => `
       <div class="char-full-card">
         <div class="char-big-glyph">${c.char}</div>
         <div class="char-stroke-step-count">${c.strokesCount} Goresan • ${c.pinyin}</div>
         <h4 style="font-size: 15px; color: #1E293B;">${c.meaning}</h4>
         <p style="font-size: 12px; color: #64748B;">${c.desc}</p>
-        <button class="action-btn-3d btn-demo" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="window.audioEngine.speakChinese('${c.char}')">
+        <button class="action-btn-3d btn-demo" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="if(window.audioEngine) window.audioEngine.speakChinese('${c.char}')">
           🔊 Dengar Suara
         </button>
       </div>
@@ -262,7 +325,10 @@ class PawPatrolApp {
     const container = document.getElementById('badgesGrid');
     if (!container) return;
 
-    container.innerHTML = window.BADGES.map(b => {
+    const badges = this.getBadges();
+    if (!badges || badges.length === 0) return;
+
+    container.innerHTML = badges.map(b => {
       const isUnlocked = this.userStars >= b.minStars;
       return `
         <div class="badge-trophy-card ${isUnlocked ? 'unlocked' : 'locked'}">
@@ -283,7 +349,7 @@ class PawPatrolApp {
 
   // --- EVALUATION & REWARD CELEBRATION ---
   handleEvaluationResult(result) {
-    const current = window.STROKES_DATA[this.currentStrokeIndex];
+    const current = this.getStrokes()[this.currentStrokeIndex];
     if (!current) return;
 
     this.saveProgress(current.id, result.stars);
@@ -327,10 +393,13 @@ class PawPatrolApp {
 
   nextStroke() {
     this.closeModal();
-    if (this.currentStrokeIndex < window.STROKES_DATA.length - 1) {
-      this.selectStroke(this.currentStrokeIndex + 1);
-    } else {
-      this.selectStroke(0);
+    const strokes = this.getStrokes();
+    if (strokes.length > 0) {
+      if (this.currentStrokeIndex < strokes.length - 1) {
+        this.selectStroke(this.currentStrokeIndex + 1);
+      } else {
+        this.selectStroke(0);
+      }
     }
   }
 
@@ -414,7 +483,7 @@ class PawPatrolApp {
     const btnSpeak = document.getElementById('btnSpeakCurrent');
     if (btnSpeak) {
       btnSpeak.addEventListener('click', () => {
-        const stroke = window.STROKES_DATA[this.currentStrokeIndex];
+        const stroke = this.getStrokes()[this.currentStrokeIndex];
         if (stroke && window.audioEngine) {
           window.audioEngine.speakChinese(stroke.name);
           setTimeout(() => {

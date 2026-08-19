@@ -24,23 +24,38 @@ class CreativeStudioEngine {
   setupCanvas() {
     const rect = this.canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    this.width = rect.width || 600;
-    this.height = rect.height || 420;
+    this.width = rect.width || this.canvas.width || 600;
+    this.height = rect.height || this.canvas.height || 420;
 
-    // Simpan gambar lama jika ada
-    const tempCanvas = document.createElement('canvas');
-    tempCanvas.width = this.canvas.width;
-    tempCanvas.height = this.canvas.height;
-    const tempCtx = tempCanvas.getContext('2d');
-    tempCtx.drawImage(this.canvas, 0, 0);
+    // Simpan gambar lama jika ada dan ukurannya valid
+    let tempCanvas = null;
+    if (this.canvas.width > 0 && this.canvas.height > 0) {
+      try {
+        tempCanvas = document.createElement('canvas');
+        tempCanvas.width = this.canvas.width;
+        tempCanvas.height = this.canvas.height;
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCtx.drawImage(this.canvas, 0, 0);
+      } catch (e) {
+        tempCanvas = null;
+      }
+    }
 
     this.canvas.width = this.width * dpr;
     this.canvas.height = this.height * dpr;
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.ctx.scale(dpr, dpr);
 
     // Kembalikan isi atau buat background putih
     this.ctx.fillStyle = '#FFFFFF';
     this.ctx.fillRect(0, 0, this.width, this.height);
+    
+    if (tempCanvas) {
+      try {
+        this.ctx.drawImage(tempCanvas, 0, 0, this.width, this.height);
+      } catch (e) {}
+    }
+
     this.drawBackgroundWatermark();
   }
 
