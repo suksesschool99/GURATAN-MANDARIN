@@ -5,13 +5,985 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>🐾 PAW PATROL: Misi Menulis Guratan Hanzi (32 Goresan)</title>
   
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css">
-  
-  <!-- Favicon Emoji -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <!-- Google Fonts dengan Fallback Aman -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@600;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paw-blue: #1E5AA8;
+      --paw-blue-dark: #0F3875;
+      --paw-red: #E53935;
+      --paw-red-dark: #B71C1C;
+      --paw-yellow: #F59E0B;
+      --paw-yellow-dark: #D97706;
+      --paw-pink: #EC4899;
+      --paw-pink-dark: #BE185D;
+      --paw-green: #10B981;
+      --paw-green-dark: #047857;
+      --paw-orange: #F97316;
+      --paw-orange-dark: #C2410C;
+      
+      --bg-gradient: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #0284C7 100%);
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Fredoka', 'Nunito', 'Arial Rounded MT Bold', 'Comic Sans MS', 'Segoe UI', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: #1E293B;
+      overflow-x: hidden;
+      position: relative;
+      padding: 12px;
+    }
+
+    /* Container Utama */
+    .app-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ==================== HEADER LOOKOUT PUP PAD ==================== */
+    .pup-pad-header {
+      background: linear-gradient(180deg, #1E5AA8 0%, #123C73 100%);
+      border: 4px solid #FCD34D;
+      border-radius: 22px;
+      padding: 14px 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .shield-logo {
+      width: 54px;
+      height: 60px;
+      background: linear-gradient(135deg, #E53935, #B71C1C);
+      clip-path: polygon(50% 0%, 100% 15%, 100% 75%, 50% 100%, 0% 75%, 0% 15%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      border: 2px solid #FEF08A;
+      font-size: 26px;
+      color: #FFF;
+      animation: floatShield 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatShield {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.35);
+    }
+
+    .brand-text p {
+      color: #FEF08A;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .star-counter-badge {
+      background: #FEF3C7;
+      border: 3px solid #F59E0B;
+      border-radius: 999px;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #B45309;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #FEF08A;
+      background: #FFFFFF;
+      color: #1E5AA8;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      transform: scale(1.1);
+      background: #FEF08A;
+    }
+
+    /* ==================== NAVIGATION TABS ==================== */
+    .nav-tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.9);
+      color: #1E3A8A;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: #F59E0B;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.5);
+      border-color: #FEF3C7;
+      transform: translateY(-2px);
+    }
+
+    /* ==================== TAB SECTIONS ==================== */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== SECTION 1: PRACTICE CANVAS ==================== */
+    .practice-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .practice-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar Guratan */
+    .stroke-sidebar {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+      border: 3px solid #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .category-filter {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-pill {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: #1E5AA8;
+      color: #FFFFFF;
+      border-color: #1E5AA8;
+    }
+
+    .strokes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .stroke-card-btn {
+      background: #F1F5F9;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      position: relative;
+      font-family: inherit;
+    }
+
+    .stroke-card-btn:hover {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      transform: scale(1.04);
+    }
+
+    .stroke-card-btn.active {
+      background: #1E5AA8;
+      border-color: #FCD34D;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(30, 90, 168, 0.4);
+    }
+
+    .stroke-card-btn .btn-hanzi {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stroke-card-btn .btn-pinyin {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .stroke-card-btn .star-mini {
+      position: absolute;
+      top: 1px;
+      right: 3px;
+      font-size: 9px;
+    }
+
+    /* Pup Mascot Speech Box */
+    .pup-guide-box {
+      background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+      border: 2px solid #93C5FD;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pup-avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      background: #1E5AA8;
+      color: #FFF;
+    }
+
+    .pup-speech h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1E3A8A;
+      margin-bottom: 2px;
+    }
+
+    .pup-speech p {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    /* Main Practice Box */
+    .practice-main {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+      border: 4px solid #FEF08A;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stroke-header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px dashed #E2E8F0;
+      padding-bottom: 12px;
+    }
+
+    .info-primary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hanzi-giant {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #1E5AA8;
+      background: #EFF6FF;
+      padding: 4px 16px;
+      border-radius: 16px;
+      border: 2px solid #BFDBFE;
+      line-height: 1.1;
+    }
+
+    .info-text-group h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .info-text-group .pinyin-tag {
+      font-size: 14px;
+      font-weight: 700;
+      color: #D97706;
+      background: #FEF3C7;
+      padding: 2px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 2px 0;
+    }
+
+    .info-text-group .indo-sub {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    .btn-speak-audio {
+      background: #10B981;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 #047857;
+      transition: all 0.1s ease;
+    }
+
+    .btn-speak-audio:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #047857;
+    }
+
+    /* Canvas Outer */
+    .canvas-interactive-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .canvas-box-outer {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      border: 4px solid #CBD5E1;
+      background: #FFFFFF;
+    }
+
+    @media (min-width: 600px) {
+      .canvas-box-outer {
+        width: 360px;
+        height: 360px;
+      }
+    }
+
+    #strokeCanvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .action-btn-3d {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.1s ease;
+    }
+
+    .btn-demo {
+      background: #3B82F6;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #1D4ED8;
+    }
+    .btn-demo:active { transform: translateY(3px); box-shadow: 0 1px 0 #1D4ED8; }
+
+    .btn-clear {
+      background: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #B91C1C;
+    }
+    .btn-clear:active { transform: translateY(3px); box-shadow: 0 1px 0 #B91C1C; }
+
+    .btn-guide-toggle {
+      background: #8B5CF6;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #6D28D9;
+    }
+    .btn-guide-toggle:active { transform: translateY(3px); box-shadow: 0 1px 0 #6D28D9; }
+
+    .btn-grid-toggle {
+      background: #F59E0B;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #B45309;
+    }
+    .btn-grid-toggle:active { transform: translateY(3px); box-shadow: 0 1px 0 #B45309; }
+
+    .color-picker-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 6px 12px;
+      border-radius: 18px;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-dot:hover {
+      transform: scale(1.18);
+    }
+
+    .color-dot.active {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 3px #FCD34D, 0 3px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Example Chips */
+    .stroke-examples-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .stroke-examples-box h3 {
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .examples-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .char-chip {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .char-chip:hover {
+      border-color: #1E5AA8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+
+    .char-chip .chip-char {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #1E5AA8;
+    }
+
+    .char-chip .chip-info {
+      font-size: 11px;
+    }
+
+    .char-chip .chip-pinyin {
+      font-weight: 800;
+      color: #D97706;
+    }
+
+    .char-chip .chip-meaning {
+      color: #64748B;
+    }
+
+    /* ==================== SECTION 2: 32 GURATAN TABLE ==================== */
+    .table-section-container {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      border: 4px solid #FEF08A;
+    }
+
+    .table-header-hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .table-header-hero h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1E5AA8;
+    }
+
+    .table-header-hero p {
+      color: #64748B;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .strokes-table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .table-stroke-card {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .table-stroke-card:hover {
+      transform: translateY(-3px);
+      border-color: #1E5AA8;
+      box-shadow: 0 8px 18px rgba(30, 90, 168, 0.15);
+    }
+
+    .table-stroke-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+    }
+
+    .card-rubble::before { background: var(--paw-yellow); }
+    .card-chase::before { background: var(--paw-blue); }
+    .card-marshall::before { background: var(--paw-red); }
+    .card-skye::before { background: var(--paw-pink); }
+    .card-rocky::before { background: var(--paw-green); }
+    .card-zuma::before { background: var(--paw-orange); }
+
+    .card-svg-preview {
+      width: 62px;
+      height: 62px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-svg-preview svg {
+      width: 50px;
+      height: 50px;
+    }
+
+    .card-details {
+      flex-grow: 1;
+    }
+
+    .card-details .card-num {
+      font-size: 10px;
+      font-weight: 800;
+      background: #E2E8F0;
+      color: #475569;
+      padding: 2px 6px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .card-details h4 {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 19px;
+      font-weight: 900;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-details .card-pinyin {
+      font-size: 12px;
+      color: #D97706;
+      font-weight: 700;
+    }
+
+    .card-details .card-indo {
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .card-details .card-ex-list {
+      font-size: 12px;
+      font-weight: 800;
+      color: #10B981;
+      margin-top: 3px;
+    }
+
+    .btn-card-practice {
+      background: #1E5AA8;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ==================== SECTION 3: CHARACTERS ==================== */
+    .char-practice-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .char-full-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px;
+      border: 3px solid #E2E8F0;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .char-full-card:hover {
+      border-color: #F59E0B;
+      transform: translateY(-3px);
+    }
+
+    .char-big-glyph {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: #1E5AA8;
+      line-height: 1;
+    }
+
+    .char-stroke-step-count {
+      font-size: 12px;
+      font-weight: 800;
+      background: #FEF3C7;
+      color: #B45309;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    /* ==================== SECTION 4: STUDIO ==================== */
+    .studio-layout {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+      border: 4px solid #FEF08A;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .tool-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn.active {
+      background: #1E5AA8;
+      color: #FFFFFF;
+      border-color: #1E5AA8;
+    }
+
+    .studio-canvas-container {
+      width: 100%;
+      max-width: 760px;
+      height: 420px;
+      border: 4px solid #CBD5E1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+      background: #FFFFFF;
+    }
+
+    #creativeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* ==================== SECTION 5: TROPHY ROOM ==================== */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .badge-trophy-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      border: 3px solid #E2E8F0;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .badge-trophy-card.unlocked {
+      border-color: #F59E0B;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FEF9C3 100%);
+    }
+
+    .badge-trophy-card.locked {
+      opacity: 0.65;
+      filter: grayscale(0.7);
+    }
+
+    .trophy-icon-big {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #FEF3C7;
+      border: 4px solid #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+    }
+
+    /* ==================== MODAL FEEDBACK ==================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 26px;
+      max-width: 420px;
+      width: 100%;
+      border: 4px solid #FCD34D;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      text-align: center;
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); }
+      100% { transform: scale(1); }
+    }
+
+    .modal-stars-container {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 40px;
+    }
+
+    .modal-star {
+      color: #CBD5E1;
+      transition: all 0.3s ease;
+    }
+
+    .modal-star.active {
+      color: #F59E0B;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1000;
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Hidden SVG Helper untuk kalkulasi path geometry secara akurat di semua browser -->
+  <svg id="svgHelper" style="position: absolute; width: 0; height: 0; visibility: hidden; pointer-events: none;">
+    <path id="svgHelperPath" d="M 0 0" />
+  </svg>
 
   <!-- Kanvas Partikel Kembang Api / Confetti -->
   <canvas id="confettiCanvas"></canvas>
@@ -21,14 +993,10 @@
     <!-- ==================== HEADER LOOKOUT PUP PAD ==================== -->
     <header class="pup-pad-header">
       <div class="brand-badge">
-        <div class="shield-logo">
-          <span>🐾</span>
-        </div>
+        <div class="shield-logo">🐾</div>
         <div class="brand-text">
           <h1>PAW PATROL: MISI GURATAN</h1>
-          <p>
-            <span>🛡️ Belajar Menulis 32 Goresan Hanzi Bersama Para Pups!</span>
-          </p>
+          <p>🛡️ Belajar Menulis 32 Goresan Hanzi Bersama Para Pups!</p>
         </div>
       </div>
 
@@ -74,7 +1042,7 @@
         <!-- Sidebar Daftar Guratan & Panduan Pup -->
         <aside class="stroke-sidebar">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3 style="font-size: 15px; font-weight: 800; color: #1E3A8A;">Pilih Guratan:</h3>
+            <h3 style="font-size: 14px; font-weight: 800; color: #1E3A8A;">Pilih Guratan:</h3>
             <span style="font-size: 11px; font-weight: 700; color:#64748B;">Total: 32 Guratan</span>
           </div>
 
@@ -88,15 +1056,13 @@
           </div>
 
           <!-- Grid Tombol Guratan -->
-          <div id="sidebarStrokesGrid" class="strokes-grid">
-            <!-- Diisi secara dinamis oleh JS -->
-          </div>
+          <div id="sidebarStrokesGrid" class="strokes-grid"></div>
 
           <!-- Pup Guide Box (Mascot Tips) -->
           <div class="pup-guide-box">
-            <div id="pupGuideAvatar" class="pup-avatar-circle">🚓</div>
+            <div id="pupGuideAvatar" class="pup-avatar-circle">🚜</div>
             <div class="pup-speech">
-              <h4 id="pupGuideName">Chase (Kapten Polisi)</h4>
+              <h4 id="pupGuideName">Rubble (Pembangun Kuat)</h4>
               <p id="pupGuideTips">Tarik garis lurus dari kiri ke kanan dengan tegas dan sedikit naik di ujung kanan!</p>
             </div>
           </div>
@@ -163,16 +1129,14 @@
           <!-- Kotak Contoh Karakter (例字) -->
           <div class="stroke-examples-box">
             <h3><span>📖</span> Contoh Karakter yang Memakai Guratan Ini (Klik untuk Dengar):</h3>
-            <div id="strokeExamplesChips" class="examples-chips">
-              <!-- Diisi secara dinamis oleh JS -->
-            </div>
+            <div id="strokeExamplesChips" class="examples-chips"></div>
           </div>
 
         </div>
       </div>
     </main>
 
-    <!-- ==================== SECTION 2: TABEL 32 GURATAN (PDF) ==================== -->
+    <!-- ==================== SECTION 2: TABEL 32 GURATAN ==================== -->
     <section id="section-table32" class="tab-section">
       <div class="table-section-container">
         <div class="table-header-hero">
@@ -180,13 +1144,11 @@
           <p>Daftar resmi 32 jenis goresan Mandarin berdasarkan dokumen referensi kurikulum. Klik tombol "Latihan" untuk mulai belajar menulisnya!</p>
         </div>
 
-        <div id="table32Grid" class="strokes-table-grid">
-          <!-- Diisi secara dinamis oleh JS -->
-        </div>
+        <div id="table32Grid" class="strokes-table-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 3: LATIHAN KARAKTER LENGKAP ==================== -->
+    <!-- ==================== SECTION 3: KARAKTER LENGKAP ==================== -->
     <section id="section-characters" class="tab-section">
       <div class="table-section-container">
         <div class="table-header-hero">
@@ -194,21 +1156,18 @@
           <p>Karakter-karakter dasar yang dibentuk dari gabungan guratan yang sudah kamu pelajari!</p>
         </div>
 
-        <div id="charactersGrid" class="char-practice-layout">
-          <!-- Diisi secara dinamis oleh JS -->
-        </div>
+        <div id="charactersGrid" class="char-practice-layout"></div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 4: STUDIO GAMBAR BEBAS ==================== -->
+    <!-- ==================== SECTION 4: STUDIO GAMBAR ==================== -->
     <section id="section-studio" class="tab-section">
       <div class="studio-layout">
         <div style="text-align:center;">
-          <h2 style="font-family:'Fredoka', sans-serif; font-size:24px; color:#1E5AA8;">🎨 STUDIO KREATIF BERGAMBAR PAW PATROL</h2>
+          <h2 style="font-size:22px; color:#1E5AA8;">🎨 STUDIO KREATIF BERGAMBAR PAW PATROL</h2>
           <p style="color:#64748B; font-size:13px;">Gunakan kuas jejak paw, kuas pelangi, dan stempel stiker karakter untuk membuat karya gambarmu sendiri!</p>
         </div>
 
-        <!-- Studio Toolbar -->
         <div class="studio-toolbar">
           <button class="tool-btn studio-tool-btn active" data-mode="paw">🐾 Kuas Jejak Paw</button>
           <button class="tool-btn studio-tool-btn" data-mode="bone">🦴 Kuas Tulang</button>
@@ -218,7 +1177,6 @@
 
           <span style="border-left: 2px solid #CBD5E1; margin: 0 4px;"></span>
 
-          <!-- Stamps -->
           <button class="tool-btn stamp-btn" data-stamp="🐾">Stempel 🐾</button>
           <button class="tool-btn stamp-btn" data-stamp="🦴">Stempel 🦴</button>
           <button class="tool-btn stamp-btn" data-stamp="🚓">Chase 🚓</button>
@@ -234,14 +1192,13 @@
           <button id="btnSaveDrawing" class="tool-btn" style="background:#DCFCE7; color:#15803D; border-color:#86EFAC; font-weight:800;">💾 Simpan Gambar</button>
         </div>
 
-        <!-- Studio Canvas -->
         <div class="studio-canvas-container">
           <canvas id="creativeCanvas"></canvas>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 5: RUANG TROFI LENCANA ==================== -->
+    <!-- ==================== SECTION 5: RUANG TROFI ==================== -->
     <section id="section-badges" class="tab-section">
       <div class="table-section-container">
         <div class="table-header-hero">
@@ -249,9 +1206,7 @@
           <p>Kumpulkan bintang dari setiap guratan yang berhasil kamu tulis dengan baik untuk membuka lencana kehormatan!</p>
         </div>
 
-        <div id="badgesGrid" class="badges-grid">
-          <!-- Diisi secara dinamis oleh JS -->
-        </div>
+        <div id="badgesGrid" class="badges-grid"></div>
       </div>
     </section>
 
@@ -265,7 +1220,7 @@
 
         <div style="background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 20px; padding: 24px; margin-bottom: 20px; display:flex; flex-direction:column; gap:16px; align-items:center;">
           <div style="font-size: 52px;">📑</div>
-          <div style="font-size: 16px; font-weight: 700; color: #1E3A8A;">Pilih Kategori Lembar Kerja yang Ingin Dicetak:</div>
+          <div style="font-size: 16px; font-weight: 700; color: #1E5AA8;">Pilih Kategori Lembar Kerja yang Ingin Dicetak:</div>
           
           <select id="worksheetCatSelect" style="padding: 10px 20px; font-size: 15px; font-weight: 700; border-radius: 12px; border: 2px solid #1E5AA8; color: #1E3A8A; background: #FFF; cursor: pointer; max-width: 320px; width: 100%;">
             <option value="all">🐾 Semua 32 Guratan (Lengkap)</option>
@@ -287,8 +1242,8 @@
   <!-- ==================== MODAL FEEDBACK CELEBRATION ==================== -->
   <div id="rewardModal" class="modal-overlay">
     <div class="modal-content-card">
-      <div style="font-size: 50px; margin-bottom: 4px;">🐾</div>
-      <h2 id="modalTitle" style="font-family:'Fredoka', sans-serif; font-size: 26px; color: #1E5AA8;">Pawsome! Sempurna!</h2>
+      <div style="font-size: 48px; margin-bottom: 4px;">🐾</div>
+      <h2 id="modalTitle" style="font-size: 24px; color: #1E5AA8;">Pawsome! Sempurna!</h2>
       
       <div id="modalStars" class="modal-stars-container">
         <span class="modal-star active">★</span>
@@ -296,7 +1251,7 @@
         <span class="modal-star active">★</span>
       </div>
 
-      <p id="modalFeedback" style="color: #475569; font-size: 15px; font-weight: 600; line-height: 1.4;">
+      <p id="modalFeedback" style="color: #475569; font-size: 14px; font-weight: 600; line-height: 1.4;">
         Luar biasa! Goresanmu sangat tepat dan rapi! Ryder dan para Pups sangat bangga padamu!
       </p>
 
@@ -311,7 +1266,7 @@
     </div>
   </div>
 
-  <!-- Javascript Modules -->
+  <!-- Javascript Modules (Loaded synchronously and error-resilient) -->
   <script src="js/strokes-data.js"></script>
   <script src="js/characters-data.js"></script>
   <script src="js/audio-engine.js"></script>

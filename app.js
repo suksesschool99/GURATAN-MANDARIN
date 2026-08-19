@@ -536,7 +536,19 @@ class PawPatrolApp {
   }
 }
 
-// Jalankan App saat DOM siap
-window.addEventListener('DOMContentLoaded', () => {
-  window.app = new PawPatrolApp();
-});
+// Inisialisasi Aplikasi Aman
+function startPawPatrolApp() {
+  if (!window.app) {
+    try {
+      window.app = new PawPatrolApp();
+    } catch (e) {
+      console.error("Error initializing PawPatrolApp:", e);
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startPawPatrolApp);
+} else {
+  startPawPatrolApp();
+}

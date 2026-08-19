@@ -43,7 +43,7 @@ class StrokeCanvasEngine {
 
     this.canvas.width = this.width * dpr;
     this.canvas.height = this.height * dpr;
-    this.ctx.resetTransform?.();
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.ctx.scale(dpr, dpr);
     this.scaleRatio = this.width / 300; // Standar referensi koordinat data 300x300
   }
@@ -297,9 +297,21 @@ class StrokeCanvasEngine {
     this.clearUserDrawing();
 
     const s = this.scaleRatio;
-    const svgPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    let svgPath = document.getElementById('svgHelperPath');
+    if (!svgPath) {
+      const helperSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      helperSvg.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden;pointer-events:none;';
+      svgPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      helperSvg.appendChild(svgPath);
+      document.body.appendChild(helperSvg);
+    }
     svgPath.setAttribute('d', this.currentStroke.path);
-    const totalLength = svgPath.getTotalLength();
+    let totalLength = 100;
+    try {
+      totalLength = svgPath.getTotalLength() || 100;
+    } catch(err) {
+      totalLength = 100;
+    }
 
     let startTime = null;
     const duration = 1600; // 1.6 detik animasi goresan
